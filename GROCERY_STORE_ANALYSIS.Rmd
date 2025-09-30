@@ -1,0 +1,40 @@
+---
+title: "Grocery Store Analysis"
+author: "Ben Murphy"
+date: "2025-09-29"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Dataset
+
+```{r}
+grocery <- data.frame(
+  customer_id = 1:5,
+  hours_spent = c(0.5, 1.2, 0.8, 2.5, 1.7),
+  items_purchased = c(5, 12, 7, 25, 18),
+  money_spent = c(15, 40, 22, 90, 60)
+)
+
+summary(grocery)
+```
+
+## Plot
+
+```{r, echo=FALSE}
+library(ggplot2)
+
+ggplot(grocery, aes(x = hours_spent, y = money_spent)) +
+  geom_point(color = "blue", size = 3) +
+  labs(title = "Time in Store vs. Money Spent",
+       x = "Hours in Store", y = "Money Spent (€)")
+```
+
+## Insights
+
+- Customers who stay longer in the store tend to spend more.  
+- On average, customers bought ~13 items and spent about €45.  
+- Simple datasets can still show useful relationships when visualised.
